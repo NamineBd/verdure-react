@@ -36,6 +36,7 @@ function CartePlante({plante}){
                 </div>
                 <div className="produit-bas">
                   <p className="prix">{formaterPrix(plante.prix)}</p>
+                  {plante.prix < 15 && <p className="etiquette etiquette-prix">Petit prix</p>}
                   <button type="button" className="bouton-ajouter">Ajouter</button>
                 </div>
       </article>
