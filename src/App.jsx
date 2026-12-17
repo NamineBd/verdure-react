@@ -9,6 +9,8 @@ import Bandeau from "./components/Bandeau.jsx"
 
 function App() {
   const [sombre, setSombre] = useState(false);
+  const [recherche, setRecherche] = useState("");
+  const [difficulte, setDifficulte] = useState("toutes");
 
   function basculerTheme() {
     setSombre(!sombre);
@@ -27,6 +29,18 @@ function App() {
     texte: "Un chiffon humide sur les feuilles, elles captent mieux la lumière."
   }
 ];
+
+  const texteRecherche = recherche.trim().toLowerCase();
+  const plantesAffichees = plantes.filter((plante) => {
+    const correspondRecherche =
+      plante.nom.toLowerCase().includes(texteRecherche) ||
+      plante.nomLatin.toLowerCase().includes(texteRecherche);
+    const correspondDifficulte =
+      difficulte === "toutes" || plante.difficulte === difficulte;
+
+    return correspondRecherche && correspondDifficulte;
+  });
+
   return (
     <div className={sombre ? "site sombre" : "site"}>
       <header className="header">
@@ -52,12 +66,19 @@ function App() {
         <section className="boutique">
           <div className="boutique-entete">
             <h2>Toutes nos plantes</h2>
-            <p className="nb-plantes">{plantes.length} plantes</p>
+            <p className="nb-plantes">
+              {plantesAffichees.length} {plantesAffichees.length === 1 ? "plante" : "plantes"}
+            </p>
           </div>
 
           <div className="outils">
-            <input type="search" placeholder="Rechercher une plante…" />
-            <select>
+            <input
+              type="search"
+              placeholder="Rechercher une plante…"
+              value={recherche}
+              onChange={(event) => setRecherche(event.target.value)}
+            />
+            <select value={difficulte} onChange={(event) => setDifficulte(event.target.value)}>
               <option value="toutes">Toutes les difficultés</option>
               <option value="facile">Facile</option>
               <option value="intermediaire">Intermédiaire</option>
@@ -66,7 +87,7 @@ function App() {
           </div>
 
           <div className="produits">
-            {plantes.map((plante) => (
+            {plantesAffichees.map((plante) => (
                <CartePlante key={plante.id} plante={plante} />
             ))}
           </div>

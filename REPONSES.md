@@ -43,3 +43,7 @@ Chaque carte garde son compteur `nombreJaime` dans son propre état `useState(0)
 # N4 - Namine
 
 Chaque carte ouvre ou ferme ses détails avec un état local `afficherDetails`.
+
+# F2 - Namine
+
+La recherche et la difficulté sont contrôlées par l'état ; la liste affichée est recalculée avec `filter`.
