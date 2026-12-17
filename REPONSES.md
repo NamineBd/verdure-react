@@ -31,3 +31,7 @@ React refait le rendu avec `site sombre` ou `site`, et les règles CSS correspon
     - `Footer` : aucune prop pour l'instant, car son contenu est fixe.
 
 - Justification de l'emplacement de l'état : `App` est au-dessus de tout le site. Il peut donc donner le thème à tous les composants concernés et centraliser le changement effectué par le bouton. Si `sombre` restait uniquement dans `Header`, les autres composants ne pourraient pas être mis à jour globalement par la même classe CSS.
+
+# N1 - Namine
+
+Le bouton affiche « Thème clair » quand `sombre` est actif, sinon « Thème sombre ».
