@@ -1,3 +1,4 @@
+
 // Presque tout le site est écrit dans ce seul composant.
 // Hero et Footer sont déjà extraits : servez-vous-en comme modèles.
 // Partie 1 du TP : extraire CartePlante et Header.
@@ -82,6 +83,7 @@ function App() {
 }
 
 export default App;
+
 
 
 
