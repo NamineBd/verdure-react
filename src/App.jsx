@@ -11,6 +11,9 @@ import CartePlante from "./components/CartePlante.jsx";
 import Conseil from "./components/Conseil.jsx";
 import Bandeau from "./components/Bandeau.jsx"
 
+import Header from "./components/Header.jsx";
+
+
 function App() {
   const [sombre, setSombre] = useState(false);
 
@@ -33,23 +36,8 @@ function App() {
 ];
   return (
     <div className={sombre ? "site sombre" : "site"}>
-      <header className="header">
-        <a href="#" className="logo">Verdure<span>.</span></a>
-        <nav>
-          <ul className="menu">
-            <li><a href="#" className="actif">Accueil</a></li>
-            <li><a href="#boutique">Boutique</a></li>
-            <li><a href="#">Contact</a></li>
-          </ul>
-        </nav>
-        <div className="header-actions">
-          <button type="button" className="bouton-theme" onClick={basculerTheme}>
-            Thème sombre
-          </button>
-          <a href="#panier" className="bouton bouton-contour">Mon panier</a>
-        </div>
-      </header>
-      <Bandeau message=" Livraison offerte dès 40 € d'achat" />
+      <Header sombre={sombre} onBasculerTheme={basculerTheme} />
+
       <Hero />
 
       <div className="boutique-page" id="boutique">
