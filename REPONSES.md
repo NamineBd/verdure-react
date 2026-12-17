@@ -39,3 +39,7 @@ Le bouton affiche « Thème clair » quand `sombre` est actif, sinon « Thème s
 # N3 - Namine
 
 Chaque carte garde son compteur `nombreJaime` dans son propre état `useState(0)`.
+
+# N4 - Namine
+
+Chaque carte ouvre ou ferme ses détails avec un état local `afficherDetails`.
