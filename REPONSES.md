@@ -35,3 +35,7 @@ React refait le rendu avec `site sombre` ou `site`, et les règles CSS correspon
 # N1 - Namine
 
 Le bouton affiche « Thème clair » quand `sombre` est actif, sinon « Thème sombre ».
+
+# N3 - Namine
+
+Chaque carte garde son compteur `nombreJaime` dans son propre état `useState(0)`.
