@@ -8,8 +8,8 @@ import { plantes } from "./data/plantes.js";
 import Hero from "./components/Hero.jsx";
 import Footer from "./components/Footer.jsx";
 import CartePlante from "./components/CartePlante.jsx";
-
-
+import Conseil from "./components/Conseil.jsx";
+import Bandeau from "./components/Bandeau.jsx"
 
 function App() {
   const [sombre, setSombre] = useState(false);
@@ -17,7 +17,20 @@ function App() {
   function basculerTheme() {
     setSombre(!sombre);
   }
-
+  const conseils = [
+  {
+    titre: "Arroser moins",
+    texte: "La plupart des plantes meurent d’un excès d’eau, touchez la terre avant d’arroser."
+  },
+  {
+    titre: "Tourner le pot",
+    texte: "Un quart de tour chaque semaine pour une pousse bien droite."
+  },
+  {
+    titre: "Dépoussiérer",
+    texte: "Un chiffon humide sur les feuilles, elles captent mieux la lumière."
+  }
+];
   return (
     <div className={sombre ? "site sombre" : "site"}>
       <header className="header">
@@ -36,7 +49,7 @@ function App() {
           <a href="#panier" className="bouton bouton-contour">Mon panier</a>
         </div>
       </header>
-
+      <Bandeau message=" Livraison offerte dès 40 € d'achat" />
       <Hero />
 
       <div className="boutique-page" id="boutique">
@@ -70,10 +83,40 @@ function App() {
           <button type="button" className="bouton">Vider le panier</button>
         </aside>
       </div>
-
+      <section>
+        {conseils.map((conseil,index) => (
+          <Conseil key={index} titre={conseil.titre} texte={conseil.texte} />
+        ))}
+      </section>
       <Footer />
     </div>
   );
 }
 
 export default App;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
