@@ -4,11 +4,12 @@
 
 import { useState } from "react";
 import { plantes } from "./data/plantes.js";
-import { formaterPrix } from "./utils/format.js";
+// import { formaterPrix } from "./utils/format.js";
 import Hero from "./components/Hero.jsx";
 import Footer from "./components/Footer.jsx";
+import CartePlante from "./components/CartePlante.jsx";
 
-const LIBELLES = { facile: "Facile", intermediaire: "Intermédiaire", expert: "Expert" };
+
 
 function App() {
   const [sombre, setSombre] = useState(false);
@@ -57,18 +58,7 @@ function App() {
 
           <div className="produits">
             {plantes.map((plante) => (
-              <article className="produit" key={plante.id}>
-                <div>
-                  <div className="produit-image" style={{ backgroundColor: plante.couleur }}></div>
-                  <p className="etiquette">{LIBELLES[plante.difficulte]}</p>
-                  <h3>{plante.nom}</h3>
-                  <p className="nom-latin">{plante.nomLatin}</p>
-                </div>
-                <div className="produit-bas">
-                  <p className="prix">{formaterPrix(plante.prix)}</p>
-                  <button type="button" className="bouton-ajouter">Ajouter</button>
-                </div>
-              </article>
+               <CartePlante key={plante.id} plante={plante} />
             ))}
           </div>
         </section>
