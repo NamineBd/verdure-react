@@ -4,7 +4,7 @@
 
 import { useState } from "react";
 import { plantes } from "./data/plantes.js";
-// import { formaterPrix } from "./utils/format.js";
+//import { formaterPrix } from "./utils/format.js";
 import Hero from "./components/Hero.jsx";
 import Footer from "./components/Footer.jsx";
 import CartePlante from "./components/CartePlante.jsx";
