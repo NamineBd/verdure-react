@@ -39,3 +39,7 @@ Le bouton affiche « Thème clair » quand `sombre` est actif, sinon « Thème s
 # N3 - Namine
 
 Chaque carte garde son compteur `nombreJaime` dans son propre état `useState(0)`.
+
+# N4 - Namine
+
+Le bouton « Détails » bascule un état local qui affiche ou masque la lumière et l’arrosage.
