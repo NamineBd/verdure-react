@@ -15,6 +15,12 @@ function App() {
   function basculerTheme() {
     setSombre(!sombre);
   }
+
+  function reinitialiserFiltres() {
+    setRecherche("");
+    setDifficulte("toutes");
+  }
+
   const conseils = [
   {
     titre: "Arroser moins",
@@ -87,9 +93,18 @@ function App() {
           </div>
 
           <div className="produits">
-            {plantesAffichees.map((plante) => (
-               <CartePlante key={plante.id} plante={plante} />
-            ))}
+            {plantesAffichees.length === 0 ? (
+              <div className="message-vide">
+                <p>Aucune plante ne correspond à votre recherche.</p>
+                <button type="button" className="bouton" onClick={reinitialiserFiltres}>
+                  Réinitialiser
+                </button>
+              </div>
+            ) : (
+              plantesAffichees.map((plante) => (
+                <CartePlante key={plante.id} plante={plante} />
+              ))
+            )}
           </div>
         </section>
 
